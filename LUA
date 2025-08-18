@@ -16,36 +16,31 @@ local function createAWSHub()
     local frame = Instance.new("Frame", screenGui)
     frame.Size = UDim2.new(0, 280, 0, 350)
     frame.Position = UDim2.new(0.35, 0, 0.3, 0)
-    frame.BackgroundColor3 = Color3.fromRGB(0, 50, 0) -- dark green
+    frame.BackgroundColor3 = Color3.fromRGB(0, 50, 0)
     frame.BorderSizePixel = 0
     frame.Active = true
     frame.Draggable = true
     local uicorner = Instance.new("UICorner", frame)
     uicorner.CornerRadius = UDim.new(0, 15)
 
-    -- PFP image (your YouTube PFP)
+    -- PFP image (player's actual avatar)
     local pfp = Instance.new("ImageLabel", frame)
     pfp.Size = UDim2.new(0, 60, 0, 60)
     pfp.Position = UDim2.new(0.05, 0, 0.03, 0)
     pfp.BackgroundTransparency = 1
-    -- PFP image (player's actual avatar)
-local pfp = Instance.new("ImageLabel", frame)
-pfp.Size = UDim2.new(0, 60, 0, 60)
-pfp.Position = UDim2.new(0.05, 0, 0.03, 0)
-pfp.BackgroundTransparency = 1
 
--- Fetch player thumbnail
-local thumbType = Enum.ThumbnailType.HeadShot
-local thumbSize = Enum.ThumbnailSize.Size180x180
-local success, imageUrl = pcall(function()
-    return Players:GetUserThumbnailAsync(player.UserId, thumbType, thumbSize)
-end)
+    -- Fetch player thumbnail
+    local thumbType = Enum.ThumbnailType.HeadShot
+    local thumbSize = Enum.ThumbnailSize.Size180x180
+    local success, imageUrl = pcall(function()
+        return Players:GetUserThumbnailAsync(player.UserId, thumbType, thumbSize)
+    end)
 
-if success then
-    pfp.Image = imageUrl
-else
-    pfp.Image = "" -- fallback if fetching fails
-end
+    if success then
+        pfp.Image = imageUrl
+    else
+        pfp.Image = "" -- fallback if fetching fails
+    end
 
     local title = Instance.new("TextLabel", frame)
     title.Size = UDim2.new(0, 180, 0, 40)
@@ -148,7 +143,6 @@ local function setButtonsVisible(visible)
     end
 end
 
-
 -- ======== Loading Screen ========
 local function showLoadingScreen()
     local screenGui = Instance.new("ScreenGui")
@@ -161,7 +155,7 @@ local function showLoadingScreen()
     local bg = Instance.new("Frame", screenGui)
     bg.Size = UDim2.new(1, 0, 1, 0)
     bg.Position = UDim2.new(0, 0, 0, 0)
-    bg.BackgroundColor3 = Color3.fromRGB(0, 50, 0) -- dark green
+    bg.BackgroundColor3 = Color3.fromRGB(0, 50, 0)
     bg.BorderSizePixel = 0
 
     -- Title text
@@ -171,7 +165,7 @@ local function showLoadingScreen()
     title.BackgroundTransparency = 1
     title.Font = Enum.Font.FredokaOne
     title.TextSize = 40
-    title.TextColor3 = Color3.fromRGB(255, 255, 255) -- white text
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
     title.Text = "AWSHUB"
     title.TextStrokeTransparency = 0.5
     title.TextStrokeColor3 = Color3.new(0, 0, 0)
@@ -193,79 +187,3 @@ local function showLoadingScreen()
     progressFill.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
     progressFill.BorderSizePixel = 0
     local progressFillCorner = Instance.new("UICorner", progressFill)
-    progressFillCorner.CornerRadius = UDim.new(0, 15)
-
-    -- Status text (white)
-    local statusText = Instance.new("TextLabel", bg)
-    statusText.Size = UDim2.new(0, 450, 0, 80)
-    statusText.Position = UDim2.new(0.5, -225, 0.58, 0)
-    statusText.BackgroundTransparency = 1
-    statusText.Font = Enum.Font.SourceSansBold
-    statusText.TextSize = 20
-    statusText.TextColor3 = Color3.fromRGB(255, 255, 255)
-    statusText.TextWrapped = true
-    statusText.TextYAlignment = Enum.TextYAlignment.Top
-    statusText.Text = "Loading Duper..."
-
-    -- Percent text (white)
-    local percentText = Instance.new("TextLabel", bg)
-    percentText.Size = UDim2.new(0, 450, 0, 30)
-    percentText.Position = UDim2.new(0.5, -225, 0.77, 0)
-    percentText.BackgroundTransparency = 1
-    percentText.Font = Enum.Font.SourceSans
-    percentText.TextSize = 18
-    percentText.TextColor3 = Color3.fromRGB(255, 255, 255)
-    percentText.Text = "0%"
-
-    -- Estimated time text (white)
-    local timeText = Instance.new("TextLabel", bg)
-    timeText.Size = UDim2.new(0, 450, 0, 30)
-    timeText.Position = UDim2.new(0.5, -225, 0.83, 0)
-    timeText.BackgroundTransparency = 1
-    timeText.Font = Enum.Font.SourceSans
-    timeText.TextSize = 18
-    timeText.TextColor3 = Color3.fromRGB(255, 255, 255)
-    timeText.Text = "Estimated time: 180 seconds"
-
-    local totalTime = 180
-    local startTime = os.clock()
-    local progress = 0
-
-    -- Buttons are already hidden before calling this function, so no need to hide here
-
-    local function getStatusMessage(progress)
-        if progress <= 25 then
-            return "Loading Duper..."
-        elseif progress <= 50 then
-            return "Loading Dark...\nLoading Freeze...\nTrade..."
-        else
-            return "Loading Clients...\nBypassing Anti Cheat..."
-        end
-    end
-
-    while progress < 100 do
-        local elapsed = os.clock() - startTime
-        progress = math.min((elapsed / totalTime) * 100, 100)
-
-        progressFill.Size = UDim2.new(progress / 100, 0, 1, 0)
-        percentText.Text = string.format("%d%%", math.floor(progress))
-        statusText.Text = getStatusMessage(progress)
-
-        local timeLeft = math.max(0, math.ceil(totalTime - elapsed))
-        timeText.Text = "Estimated time: " .. timeLeft .. " seconds"
-
-        wait(0.1)
-    end
-
-    -- Loading complete, remove loading screen
-    screenGui:Destroy()
-end
-
--- Hide buttons initially before loading screen
-setButtonsVisible(false)
-
--- Show loading screen (blocking)
-showLoadingScreen()
-
--- Show buttons after loading
-setButtonsVisible(true)
